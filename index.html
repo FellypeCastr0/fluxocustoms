@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fluxo Customs — A Melhor da Cidade —</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #050505;
+      --text-color: #eeeeee;
+      --glass-bg: rgba(13, 13, 13, .92);
+      --glass-border: rgba(255, 255, 255, .08);
+      --logo-purple: #6a0dad;
+      --logo-pink: #d0005f;
+      --logo-orange: #ff8c00;
+      --btn-gradient: linear-gradient(135deg, var(--logo-purple), var(--logo-pink), var(--logo-orange));
+      --id-input-color: #ffffff;
+      --copy-success: #00ff00;
+    }
+
+    body.light {
+      --bg-color: #f2f2f2;
+      --text-color: #111111;
+      --glass-bg: rgba(255, 255, 255, .95);
+      --glass-border: rgba(0, 0, 0, .1);
+      --id-input-color: #111111;
+      --copy-success: #008000;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: Poppins, sans-serif;
+      margin: 0;
+      padding: 20px;
+      transition: .4s;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .emoji-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .emoji {
+      position: absolute;
+      top: -50px;
+      font-size: 2rem;
+      animation: fall linear infinite;
+      opacity: 0.6;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.6;
+      }
+      90% {
+        opacity: 0.6;
+      }
+      100% {
+        transform: translateY(calc(100vh + 100px)) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .emoji:nth-child(1) { left: 5%; animation-duration: 8s; animation-delay: 0s; }
+    .emoji:nth-child(2) { left: 15%; animation-duration: 10s; animation-delay: 2s; }
+    .emoji:nth-child(3) { left: 25%; animation-duration: 7s; animation-delay: 4s; }
+    .emoji:nth-child(4) { left: 35%; animation-duration: 9s; animation-delay: 1s; }
+    .emoji:nth-child(5) { left: 45%; animation-duration: 11s; animation-delay: 3s; }
+    .emoji:nth-child(6) { left: 55%; animation-duration: 8s; animation-delay: 5s; }
+    .emoji:nth-child(7) { left: 65%; animation-duration: 10s; animation-delay: 0.5s; }
+    .emoji:nth-child(8) { left: 75%; animation-duration: 7s; animation-delay: 2.5s; }
+    .emoji:nth-child(9) { left: 85%; animation-duration: 9s; animation-delay: 4.5s; }
+    .emoji:nth-child(10) { left: 95%; animation-duration: 11s; animation-delay: 1.5s; }
+    .emoji:nth-child(11) { left: 10%; animation-duration: 8.5s; animation-delay: 6s; }
+    .emoji:nth-child(12) { left: 20%; animation-duration: 10.5s; animation-delay: 8s; }
+    .emoji:nth-child(13) { left: 30%; animation-duration: 7.5s; animation-delay: 10s; }
+    .emoji:nth-child(14) { left: 40%; animation-duration: 9.5s; animation-delay: 7s; }
+    .emoji:nth-child(15) { left: 50%; animation-duration: 11.5s; animation-delay: 9s; }
+    .emoji:nth-child(16) { left: 60%; animation-duration: 8.5s; animation-delay: 11s; }
+    .emoji:nth-child(17) { left: 70%; animation-duration: 10.5s; animation-delay: 6.5s; }
+    .emoji:nth-child(18) { left: 80%; animation-duration: 7.5s; animation-delay: 8.5s; }
+    .emoji:nth-child(19) { left: 90%; animation-duration: 9.5s; animation-delay: 10.5s; }
+    .emoji:nth-child(20) { left: 2%; animation-duration: 11.5s; animation-delay: 7.5s; }
+
+    .sublinhado-rosa {
+      border-bottom: 2px solid #ff0084;
+      padding-bottom: 1px;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .heart {
+      display: inline-block;
+      color: #ff69b4;
+      animation: heartbeat 1.2s infinite;
+      margin: 0 2px;
+    }
+
+    @keyframes heartbeat {
+      0% { transform: scale(1); }
+      15% { transform: scale(1.3); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.15); }
+      60% { transform: scale(1); }
+      100% { transform: scale(1); }
+    }
+
+    .spotify-wrapper {
+      min-height: 50px;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .spotify-control {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-play-widget {
+      background: #ff4444;
+      color: white;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      padding: 5px 10px;
+    }
+
+    .panel-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .mini-label {
+      display: block;
+      font-size: 0.8em;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .id-input-minimal {
+      text-align: center;
+    }
+
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
+
+    @keyframes rotateRGB {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes shineTitle {
+      to { background-position: 200% center; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .header-container {
+      text-align: center;
+      margin: 25px 0;
+    }
+
+    .header-title-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .logo-rgb-container {
+      position: relative;
+      width: 90px;
+      height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      z-index: 1;
+      margin-right: 15px;
+    }
+
+    .logo-rgb-container::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      padding: 4px;
+      background: conic-gradient(from 0deg, var(--logo-purple), var(--logo-pink), var(--logo-orange), var(--logo-purple));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+    }
+
+    .header-logo {
+      width: 75px;
+      height: 75px;
+      border-radius: 10px;
+      object-fit: cover;
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 2.2em;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin: 0;
+      background: linear-gradient(to right, #fff 20%, var(--logo-pink) 40%, var(--logo-orange) 60%, var(--logo-purple) 80%, #fff 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shineTitle 3s linear infinite;
+    }
+
+    .subtitle {
+      color: var(--logo-orange);
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-size: 1em;
+    }
+
+    .spotify-control {
+      max-width: 450px;
+      margin: 15px auto;
+      position: relative;
+      padding: 2px;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+      transition: .3s;
+      overflow: hidden;
+    }
+
+    .spotify-control.playing {
+      background: transparent !important;
+      overflow: visible !important;
+      border: none !important;
+    }
+
+    .spotify-control:not(.playing)::before {
+      content: '';
+      position: absolute;
+      width: 150%;
+      height: 300%;
+      top: -100%;
+      left: -25%;
+      background: conic-gradient(from 0deg, transparent, var(--logo-purple), var(--logo-pink), var(--logo-orange), transparent);
+      animation: rotateRGB 4s linear infinite;
+      z-index: -2;
+    }
+
+    .spotify-control:not(.playing)::after {
+      content: '';
+      position: absolute;
+      inset: 2px;
+      background: var(--glass-bg);
+      border-radius: 50px;
+      z-index: -1;
+    }
+
+    .spotify-control input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #fff;
+      outline: none;
+      font-size: .8em;
+      font-weight: 600;
+      padding-left: 15px;
+    }
+
+    .btn-play-sp {
+      background: var(--btn-gradient);
+      border: none;
+      color: #fff;
+      padding: 8px 25px;
+      border-radius: 50px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: .7em;
+      text-transform: uppercase;
+      margin-right: 5px;
+    }
+
+    .main-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: var(--glass-bg);
+      border-radius: 22px;
+      padding: 25px;
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(20px);
+    }
+
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .tab {
+      padding: 10px 25px;
+      cursor: pointer;
+      background: #111;
+      color: #fff;
+      border-radius: 50px;
+      font-weight: 700;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+      transition: .3s;
+    }
+
+    .tab::before {
+      content: '';
+      position: absolute;
+      width: 200%;
+      height: 500%;
+      background: conic-gradient(from 0deg, transparent, var(--logo-purple), var(--logo-pink), var(--logo-orange), #fff, transparent);
+      animation: rotateRGB 3s linear infinite;
+      z-index: -2;
+    }
+
+    .tab::after {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      background: #151515;
+      border-radius: 50px;
+      z-index: -1;
+    }
+
+    .tab.active::after {
+      background: var(--btn-gradient);
+    }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; animation: fadeIn .4s; }
+
+    .grid-set { display: flex; gap: 18px; margin-bottom: 18px; }
+    .column { flex: 1; display: flex; flex-direction: column; gap: 18px; }
+
+    fieldset { border: 1px solid var(--glass-border); border-radius: 15px; padding: 15px; background: rgba(0, 0, 0, .05); height: 100%; }
+    legend { color: var(--logo-orange); font-weight: 700; text-transform: uppercase; font-size: .9em; padding: 0 10px; }
+
+    .table-title { text-align: center; color: var(--logo-pink); font-weight: 800; text-transform: uppercase; margin-bottom: 30px; font-size: 2.2em; }
+    .sub-divider { color: var(--logo-pink); font-weight: 700; font-size: .85em; text-transform: uppercase; border-left: 3px solid var(--logo-orange); padding-left: 8px; margin: 12px 0 10px 0; }
+
+    .category label { display: flex; align-items: center; margin-bottom: 8px; padding: 6px 10px; cursor: pointer; font-size: .95em; border-radius: 8px; gap: 12px; transition: .3s; }
+    .category input[type=checkbox] { accent-color: var(--logo-purple); transform: scale(1.3); }
+    .category label:has(input:checked) { background: rgba(106, 13, 173, .25); border-left: 6px solid var(--logo-purple); color: #fff; }
+
+    .extras-row { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 8px; transition: .3s; }
+    .extras-row.active-extras { background: rgba(106, 13, 173, .25); border-left: 6px solid var(--logo-purple); color: #fff; }
+    .extras-counter { display: flex; align-items: center; gap: 5px; }
+    .extras-counter button { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--logo-purple); background: #111; color: #fff; cursor: pointer; font-weight: 700; }
+    .extras-qty { min-width: 26px; text-align: center; font-weight: 700; color: var(--logo-orange); }
+
+    .checkout-footer { margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--glass-border); }
+    .checkout-panel { display: flex; align-items: center; justify-content: space-between; background: rgba(0, 0, 0, 0.4); border: 1px solid var(--glass-border); border-radius: 15px; padding: 15px 25px; gap: 20px; backdrop-filter: blur(10px); }
+
+    .mini-label { font-size: 0.65em; text-transform: uppercase; letter-spacing: 1.5px; color: var(--logo-orange); margin-bottom: 4px; font-weight: 700; }
+    .total-val { font-size: 1.8em; font-weight: 800; color: #fff; }
+
+    .id-input-minimal { background: rgba(255, 255, 255, 0.05); border: 2px solid var(--glass-border); border-radius: 8px; color: #fff; font-size: 1.4em; font-weight: 800; width: 120px; padding: 10px; text-align: center; outline: none; }
+    .id-input-minimal:focus { border-color: var(--logo-orange); }
+
+    .charge-box-slim { background: #080808; border: 1px solid var(--logo-pink); border-radius: 8px; padding: 10px 15px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: 0.2s; min-width: 250px; }
+    .cmd-text { font-family: monospace; font-size: 0.95em; color: #eee; }
+    .copy-badge { background: var(--logo-pink); color: #fff; font-size: 0.6em; font-weight: 900; padding: 4px 8px; border-radius: 4px; }
+
+    .action-bar { display: flex; align-items: center; gap: 20px; margin-top: 15px; }
+    .btn-minimal { background: transparent; border: none; color: var(--text-color); font-size: 0.65em; font-weight: 700; text-transform: uppercase; cursor: pointer; opacity: 0.5; }
+    .btn-minimal:hover { opacity: 1; border-bottom: 1px solid var(--logo-pink); }
+
+    .theme-btn { position: fixed; top: 20px; right: 20px; z-index: 1000; padding: 10px 20px; border-radius: 50px; cursor: pointer; background: #111; color: #fff; border: none; font-weight: bold; }
+
+    .info-container { position: relative; display: inline-flex; }
+    .info-icon { width: 18px; height: 18px; border: 1.5px solid var(--logo-orange); border-radius: 50%; color: var(--logo-orange); font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .info-card { display: none; position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); width: 280px; background: var(--glass-bg); border: 1px solid var(--logo-pink); padding: 15px; border-radius: 12px; z-index: 9999; }
+
+    .hide-element { display: none !important; }
+
+    /* ── STICKY CHECKOUT BAR (mobile) ── */
+    .sticky-checkout-bar {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        padding: 10px;
+        padding-bottom: 90px;
+      }
+
+      .header-container {
+        margin: 12px 0 10px;
+      }
+
+      .header-title-wrap {
+        flex-direction: row;
+        gap: 10px;
+      }
+
+      .logo-rgb-container {
+        width: 60px;
+        height: 60px;
+        margin-right: 6px;
+        flex-shrink: 0;
+      }
+
+      .header-logo {
+        width: 50px;
+        height: 50px;
+      }
+
+      h1 {
+        font-size: 1.3em;
+      }
+
+      .subtitle {
+        font-size: 0.7em;
+        letter-spacing: 1.5px;
+      }
+
+      .spotify-control {
+        max-width: 100%;
+        margin: 8px auto;
+      }
+
+      .spotify-control input {
+        font-size: 0.75em;
+      }
+
+      .main-container {
+        padding: 14px 10px;
+        border-radius: 16px;
+      }
+
+      .tabs {
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+
+      .tab {
+        padding: 8px 18px;
+        font-size: 0.82em;
+      }
+
+      .table-title {
+        font-size: 1.3em;
+        margin-bottom: 16px;
+      }
+
+      .grid-set {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .column {
+        gap: 12px;
+      }
+
+      fieldset {
+        height: auto;
+        padding: 12px 10px;
+      }
+
+      legend {
+        font-size: 0.78em;
+      }
+
+      .category label {
+        font-size: 0.88em;
+        padding: 8px 10px;
+        margin-bottom: 4px;
+        min-height: 44px;
+      }
+
+      .category input[type=checkbox] {
+        transform: scale(1.5);
+        flex-shrink: 0;
+      }
+
+      .sub-divider {
+        font-size: 0.78em;
+      }
+
+      .extras-row {
+        padding: 8px 10px;
+        min-height: 44px;
+        justify-content: space-between;
+      }
+
+      .extras-label {
+        font-size: 0.88em;
+      }
+
+      .extras-counter button {
+        width: 32px;
+        height: 32px;
+        font-size: 1em;
+      }
+
+      .extras-qty {
+        font-size: 1em;
+        min-width: 30px;
+      }
+
+      .info-card {
+        width: 240px;
+        left: auto;
+        right: 0;
+        transform: none;
+        bottom: 28px;
+      }
+
+      /* Hide original checkout panel on mobile */
+      .checkout-footer {
+        display: none;
+      }
+
+      /* Sticky bottom checkout bar */
+      .sticky-checkout-bar {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 500;
+        background: rgba(10, 10, 10, 0.97);
+        border-top: 1px solid var(--logo-pink);
+        backdrop-filter: blur(16px);
+        padding: 10px 14px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .sticky-total-wrap {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .sticky-mini-label {
+        font-size: 0.55em;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: var(--logo-orange);
+        font-weight: 700;
+      }
+
+      .sticky-total-val {
+        font-size: 1.4em;
+        font-weight: 800;
+        color: #fff;
+        line-height: 1.1;
+      }
+
+      .sticky-actions {
+        display: flex;
+        gap: 8px;
+      }
+
+      .sticky-btn-clear {
+        background: transparent;
+        border: 1px solid rgba(255,255,255,0.15);
+        color: rgba(255,255,255,0.6);
+        font-size: 0.62em;
+        font-weight: 700;
+        text-transform: uppercase;
+        cursor: pointer;
+        border-radius: 8px;
+        padding: 8px 12px;
+        min-height: 40px;
+        font-family: Poppins, sans-serif;
+      }
+
+      .cookie-simple-line {
+        margin-bottom: 6px;
+      }
+
+      .action-bar span {
+        display: none;
+      }
+    }
+
+    @media (max-width: 420px) {
+      h1 {
+        font-size: 1.05em;
+      }
+
+      .subtitle {
+        font-size: 0.6em;
+      }
+
+      .logo-rgb-container {
+        width: 50px;
+        height: 50px;
+      }
+
+      .header-logo {
+        width: 42px;
+        height: 42px;
+      }
+
+      .sticky-total-val {
+        font-size: 1.1em;
+      }
+    }
+  </style>
+</head>
+<body oncontextmenu="return false">
+
+  <div class="emoji-background">
+    <div class="emoji">🛠</div>
+    <div class="emoji">🚗</div>
+    <div class="emoji">🏁</div>
+    <div class="emoji">🏎️</div>
+    <div class="emoji">⚙️</div>
+    <div class="emoji">🔧</div>
+    <div class="emoji">⛽</div>
+    <div class="emoji">🏍️</div>
+    <div class="emoji">🛵</div>
+    <div class="emoji">🚁</div>
+    <div class="emoji">✈️</div>
+    <div class="emoji">🔧</div>
+    <div class="emoji">🚗</div>
+    <div class="emoji">⚙️</div>
+    <div class="emoji">🏁</div>
+    <div class="emoji">🛠</div>
+    <div class="emoji">🏎️</div>
+    <div class="emoji">⛽</div>
+    <div class="emoji">🏍️</div>
+    <div class="emoji">🛵</div>
+  </div>
+
+  <div class="header-container">
+    <div class="header-title-wrap">
+      <div class="logo-rgb-container">
+        <img src="https://gr9odnovojk1.objectstorage.sa-saopaulo-1.oci.customer-oci.com/n/gr9odnovojk1/b/fluxocustoms/o/gif2f19196c69b.gif" alt="Logo" class="header-logo" />
+      </div>
+      <div>
+        <h1>Fluxo Customs 🛠</h1>
+        <div class="subtitle">A Melhor da Cidade</div>
+      </div>
+    </div>
+
+    <div class="spotify-wrapper" id="spotify-widget">
+      <div class="spotify-control" id="sp-input-area">
+        <input type="text" id="sp-url" placeholder="Cole o link do Spotify..." />
+        <button class="btn-play-sp" type="button" onclick="tocarSpotify()">▶︎</button>
+        <button class="btn-play-widget" type="button" onclick="fecharWidget()">X</button>
+      </div>
+      <div id="sp-player-container"></div>
+    </div>
+  </div>
+
+  <div class="main-container">
+    <div class="tabs">
+      <div class="tab active" data-target="semParceria">Sem Parceria</div>
+      <div class="tab" data-target="comParceria">Com Parceria</div>
+    </div>
+
+    <div id="semParceria" class="tab-content active">
+      <div class="table-title" id="tableTitle">TABELA SEM PARCERIA</div>
+      <form id="formShared">
+        <div class="grid-set">
+          <div class="column">
+            <fieldset class="category">
+              <legend>Aerodinâmica e Lataria I</legend>
+              <label><input type="checkbox" data-key="aerofolio"><span id="lbl-aerofolio">Aerofólio</span></label>
+              <label><input type="checkbox" data-key="paralamas1"><span id="lbl-paralamas1">Paralamas Diant.</span></label>
+              <label><input type="checkbox" data-key="paralamas2"><span id="lbl-paralamas2">Paralamas Tras.</span></label>
+              <label><input type="checkbox" data-key="pc-diant"><span id="lbl-pc-diant">Para-choque Diant.</span></label>
+              <label><input type="checkbox" data-key="pc-tras"><span id="lbl-pc-tras">Para-choque Tras.</span></label>
+              <label><input type="checkbox" data-key="saia"><span id="lbl-saia">Saia Lateral</span></label>
+              <label><input type="checkbox" data-key="capo"><span id="lbl-capo">Capô</span></label>
+            </fieldset>
+
+            <fieldset class="category">
+              <legend>Performance</legend>
+              <label><input type="checkbox" data-key="full-tunning" data-full><span id="lbl-full-tunning">Full Tunning</span></label>
+              <div class="sub-divider">Individuais</div>
+              <label><input type="checkbox" data-key="motor" data-sub><span id="lbl-motor">Motor</span></label>
+              <label><input type="checkbox" data-key="freio" data-sub><span id="lbl-freio">Freio</span></label>
+              <label><input type="checkbox" data-key="transmissao" data-sub><span id="lbl-transmissao">Transmissão</span></label>
+              <label><input type="checkbox" data-key="turbo" data-sub><span id="lbl-turbo">Turbo</span></label>
+            </fieldset>
+          </div>
+
+          <div class="column">
+            <fieldset class="category">
+              <legend>Estrutura e Lataria II</legend>
+              <label><input type="checkbox" data-key="gaiola"><span id="lbl-gaiola">Gaiola</span></label>
+              <label><input type="checkbox" data-key="grelha"><span id="lbl-grelha">Grelha</span></label>
+              <label><input type="checkbox" data-key="vidro-fume"><span id="lbl-vidro-fume">Vidro Fumê</span></label>
+              <label><input type="checkbox" data-key="teto"><span id="lbl-teto">Teto</span></label>
+              <label><input type="checkbox" data-key="placa"><span id="lbl-placa">Placa</span></label>
+              <label><input type="checkbox" data-key="escapamento"><span id="lbl-escapamento">Escapamento</span></label>
+              <label></label>
+              <label></label>
+            </fieldset>
+
+            <fieldset class="category">
+              <legend>Pintura</legend>
+              <label><input type="checkbox" data-key="cor-prim"><span id="lbl-cor-prim">Cor Primária</span></label>
+              <label><input type="checkbox" data-key="cor-sec"><span id="lbl-cor-sec">Cor Secundária</span></label>
+              <label><input type="checkbox" data-key="perolado"><span id="lbl-perolado">Perolado</span></label>
+              <label><input type="checkbox" data-key="cor-roda"><span id="lbl-cor-roda">Cor da Roda</span></label>
+              <label><input type="checkbox" data-key="decal"><span id="lbl-decal">Decal</span></label>
+            </fieldset>
+          </div>
+
+          <div class="column">
+            <fieldset class="category">
+              <legend>Iluminação e LATARIA III</legend>
+              <label><input type="checkbox" data-key="neon"><span id="lbl-neon">Neon</span></label>
+              <label><input type="checkbox" data-key="xenon"><span id="lbl-xenon">Xenon</span></label>
+              <label><input type="checkbox" data-key="buzina"><span id="lbl-buzina">Buzina</span></label>
+              <label><input type="checkbox" data-key="fumaca-pneu"><span id="lbl-fumaca-pneu">Fumaça do Pneu</span></label>
+              <label><input type="checkbox" data-key="suspensao"><span id="lbl-suspensao">Suspensão</span></label>
+              <label><input type="checkbox" data-key="troca-roda"><span id="lbl-troca-roda">Troca de Roda</span></label>
+              <label></label>
+              <label></label>
+            </fieldset>
+
+            <fieldset class="category">
+              <legend>Blindagem e Extras</legend>
+              <label><input type="checkbox" data-key="full-blind"><span id="lbl-full-blind">Full Blindagem</span></label>
+              <label><input type="checkbox" data-key="pneu-blind"><span id="lbl-pneu-blind">Pneu Blindado</span></label>
+              <div class="sub-divider" style="display: flex; align-items: center; gap: 8px;">
+                EXTRAS
+                <div class="info-container">
+                  <div class="info-icon" onclick="toggleAviso(event)">i</div>
+                  <div class="info-card" id="avisoExtras">
+                    <div style="color:var(--logo-orange); font-weight:800; margin-bottom:10px; text-align:center;">⚠️ ATENÇÃO</div>
+                    <p style="font-size:0.75em; line-height:1.4;">Verifique atentamente se o item não está listado acima antes de aplicar qualquer Extra. É obrigatório informar ao cliente o valor do Extra, caso o item não esteja disponível na lista prévia. Se houver qualquer dúvida durante esse processo, não prossiga: chame imediatamente o gerente responsável pelo turno para orientação!</p>
+                    <button type="button" style="width:100%; padding:5px; cursor:pointer;" onclick="toggleAviso(event)">OK</button>
+                  </div>
+                </div>
+              </div>
+              <div class="extras-row" id="extras-row">
+                <span class="extras-label" id="lbl-extras">Extras (70k cada)</span>
+                <div class="extras-counter">
+                  <button type="button" onclick="changeExtras(-1)">−</button>
+                  <span class="extras-qty" id="extras-qty">0</span>
+                  <button type="button" onclick="changeExtras(1)">+</button>
+                </div>
+              </div>
+            </fieldset>
+          </div>
+        </div>
+
+        <div style="color: #ff0000; font-weight: bold; text-align: center; font-size: 0.8rem; margin: 10px 0;">
+          Atenção: Evite cair em golpes bobos. Sempre cobre e receba antes de aplicar a tunagem. Nós não nos responsabilizamos caso você tenha prejuízos por trabalhar incorretamente!
+        </div>
+
+        <div class="checkout-footer">
+          <div class="checkout-panel">
+            <div class="panel-section">
+              <span class="mini-label">Total Atual</span>
+              <div class="value-wrap">
+                <span class="total-val" id="totalSharedR">R$ 0</span>
+              </div>
+            </div>
+            <div class="panel-section">
+              <span class="mini-label">ID do Cliente</span>
+              <input type="number" class="id-input-minimal" id="idShared" placeholder="000" />
+            </div>
+            <div class="panel-section">
+              <div class="charge-box-slim" id="boxShared" onclick="copyShared()">
+                <span class="cmd-text" data-charge-text>cobrar [ID] 0</span>
+                <div class="copy-badge" id="copyBadge">COPIAR</div>
+              </div>
+            </div>
+          </div>
+          <div class="action-bar">
+            <button type="button" class="btn-minimal" onclick="clearAllSelections()" style="font-size:0.7em;">Limpar Seleção</button>
+            <button type="button" class="btn-minimal" onclick="clearForm()" style="font-size:0.7em;">Limpar Tudo</button>
+            <span style="margin-left:auto; font-size:0.9em; opacity:0.7;">
+              © Made with <span class="heart">❤</span> by
+              <span class="sublinhado-rosa">Eva da Mec</span> & <span class="sublinhado-rosa">Fellype</span>
+            </span>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="cookie-simple-line" style="font-size: 0.7rem; color: rgba(255,255,255,0.5); text-align: center; margin: 10px 0; letter-spacing: 0.3px;">
+    Utilizamos <b onclick="abrirPop('pop-cookies')" style="color: var(--logo-pink); cursor: pointer; text-decoration: underline;">Cookies</b> para melhorar sua experiência. Ao acessar, utilizar ou permanecer neste site você aceita os <b onclick="abrirPop('pop-termos')" style="color: var(--logo-pink); cursor: pointer; text-decoration: underline;">Termos e Condições</b>.
+  </div>
+
+  <script>
+    const PRECOS = {
+      'aerofolio': { sem: 100000, com: 90000 },
+      'pc-diant': { sem: 50000, com: 40000 },
+      'pc-tras': { sem: 50000, com: 40000 },
+      'paralamas1': { sem: 50000, com: 40000 },
+      'paralamas2': { sem: 50000, com: 40000 },
+      'saia': { sem: 50000, com: 40000 },
+      'escapamento': { sem: 50000, com: 40000 },
+      'extras': { sem: 70000, com: 60000 },
+      'full-tunning': { sem: 600000, com: 500000 },
+      'motor': { sem: 250000, com: 200000 },
+      'freio': { sem: 250000, com: 200000 },
+      'transmissao': { sem: 250000, com: 200000 },
+      'turbo': { sem: 250000, com: 200000 },
+      'gaiola': { sem: 50000, com: 40000 },
+      'grelha': { sem: 50000, com: 40000 },
+      'cor-roda': { sem: 50000, com: 40000 },
+      'decal': { sem: 90000, com: 80000 },
+      'capo': { sem: 50000, com: 40000 },
+      'teto': { sem: 50000, com: 40000 },
+      'buzina': { sem: 20000, com: 10000 },
+      'placa': { sem: 10000, com: 5000 },
+      'cor-prim': { sem: 60000, com: 50000 },
+      'cor-sec': { sem: 60000, com: 50000 },
+      'perolado': { sem: 60000, com: 50000 },
+      'vidro-fume': { sem: 50000, com: 40000 },
+      'fumaca-pneu': { sem: 50000, com: 40000 },
+      'suspensao': { sem: 50000, com: 40000 },
+      'neon': { sem: 50000, com: 40000 },
+      'xenon': { sem: 50000, com: 40000 },
+      'troca-roda': { sem: 100000, com: 90000 },
+      'full-blind': { sem: 1800000, com: 1700000 },
+      'pneu-blind': { sem: 25000, com: 15000 }
+    };
+
+    let abaAtual = 'sem';
+    let totalAtual = 0;
+    let extrasQty = 0;
+
+    function fmtPreco(v) {
+      if (v >= 1000000) return (v / 1000000).toFixed(1).replace('.0', '') + 'M';
+      return (v / 1000) + 'k';
+    }
+
+    function atualizarLabels() {
+      Object.keys(PRECOS).forEach(key => {
+        const el = document.getElementById('lbl-' + key);
+        if (el) {
+          const nome = el.textContent.split(' (')[0];
+          el.textContent = `${nome} (${fmtPreco(PRECOS[key][abaAtual])})`;
+        }
+      });
+    }
+
+    function changeExtras(delta) {
+      extrasQty = Math.max(0, Math.min(20, extrasQty + delta));
+      document.getElementById('extras-qty').textContent = extrasQty;
+      const row = document.getElementById('extras-row');
+      extrasQty > 0 ? row.classList.add('active-extras') : row.classList.remove('active-extras');
+      recalc();
+    }
+
+    function recalc() {
+      const form = document.getElementById('formShared');
+      let total = 0;
+      form.querySelectorAll('input[type="checkbox"]:checked').forEach(cb => {
+        const key = cb.dataset.key;
+        if (key && PRECOS[key]) total += PRECOS[key][abaAtual];
+      });
+      total += extrasQty * PRECOS['extras'][abaAtual];
+      totalAtual = total;
+      document.getElementById('totalSharedR').textContent = 'R$ ' + total.toLocaleString('pt-BR');
+      const stickyTotalEl = document.getElementById('stickyTotal');
+      if (stickyTotalEl) stickyTotalEl.textContent = 'R$ ' + total.toLocaleString('pt-BR');
+      updateCmd();
+    }
+
+    function updateCmd() {
+      const id = document.getElementById('idShared').value.trim() || '[ID]';
+      document.querySelector('[data-charge-text]').textContent = `cobrar ${id} ${totalAtual}`;
+      const stickyCmdText = document.getElementById('stickyCmdText');
+      if (stickyCmdText) stickyCmdText.textContent = `cobrar ${id} ${totalAtual}`;
+      const stickyTotalEl = document.getElementById('stickyTotal');
+      if (stickyTotalEl) stickyTotalEl.textContent = 'R$ ' + totalAtual.toLocaleString('pt-BR');
+    }
+
+    function syncFull() {
+      const form = document.getElementById('formShared');
+      const full = form.querySelector('input[data-full]');
+      const subs = form.querySelectorAll('input[data-sub]');
+      if (full && full.checked) {
+        subs.forEach(sub => { sub.disabled = true; sub.checked = false; });
+      } else {
+        subs.forEach(sub => { sub.disabled = false; });
+      }
+    }
+
+    function clearAllSelections() {
+      document.querySelectorAll('input[type="checkbox"]').forEach(cb => { cb.checked = false; cb.disabled = false; });
+      extrasQty = 0;
+      document.getElementById('extras-qty').textContent = '0';
+      document.getElementById('extras-row').classList.remove('active-extras');
+      recalc();
+    }
+
+    function clearForm() {
+      clearAllSelections();
+      document.getElementById('idShared').value = '';
+      updateCmd();
+    }
+
+    async function copyShared() {
+      const text = document.querySelector('[data-charge-text]').innerText;
+      const badge = document.getElementById('copyBadge');
+      try {
+        await navigator.clipboard.writeText(text);
+        badge.textContent = "COPIADO!";
+        badge.style.background = "var(--copy-success)";
+        setTimeout(() => {
+          badge.textContent = "COPIAR";
+          badge.style.background = "var(--logo-pink)";
+        }, 1500);
+      } catch (e) { alert("Erro ao copiar."); }
+    }
+
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelector('.tab.active').classList.remove('active');
+        tab.classList.add('active');
+        abaAtual = tab.dataset.target === 'comParceria' ? 'com' : 'sem';
+        document.getElementById('tableTitle').textContent = abaAtual === 'com' ? 'TABELA COM PARCERIA' : 'TABELA SEM PARCERIA';
+        atualizarLabels();
+        recalc();
+      });
+    });
+
+    document.getElementById('formShared').addEventListener('change', (e) => {
+      if (e.target.dataset.full !== undefined) syncFull();
+      recalc();
+    });
+
+    document.getElementById('idShared').addEventListener('input', updateCmd);
+
+    function tocarSpotify() {
+      const url = document.getElementById('sp-url').value.trim();
+      const reg = /spotify\.com\/(track|playlist)\/([a-zA-Z0-9]+)/;
+      const match = url.match(reg);
+      if (match) {
+        const container = document.getElementById('sp-player-container');
+        container.innerHTML = `<iframe src="https://open.spotify.com/embed/${match[1]}/${match[2]}" width="100%" height="152" frameborder="0" allow="autoplay; encrypted-media"></iframe>`;
+        container.style.display = 'block';
+        document.getElementById('sp-input-area').classList.add('playing');
+        document.getElementById('sp-url').classList.add('hide-element');
+        document.querySelector('.btn-play-sp').classList.add('hide-element');
+      }
+    }
+
+    function fecharWidget() {
+      const widget = document.getElementById('spotify-widget');
+      if (widget) widget.style.visibility = 'hidden';
+    }
+
+    function toggleAviso(e) {
+      e.stopPropagation();
+      const card = document.getElementById('avisoExtras');
+      card.style.display = card.style.display === 'block' ? 'none' : 'block';
+    }
+
+    document.addEventListener('click', () => {
+      const card = document.getElementById('avisoExtras');
+      if (card) card.style.display = 'none';
+    });
+
+    atualizarLabels();
+    recalc();
+
+    function abrirPop(id) {
+      const pop = document.getElementById(id);
+      if (pop) pop.style.display = 'flex';
+    }
+
+    function fecharPop(id) {
+      const pop = document.getElementById(id);
+      if (pop) pop.style.display = 'none';
+    }
+
+    window.addEventListener('click', function(e) {
+      if (e.target.classList.contains('pop-overlay')) {
+        e.target.style.display = 'none';
+      }
+    });
+
+    async function copySticky() {
+      const text = document.getElementById('stickyCmdText').textContent;
+      const badge = document.getElementById('stickyCopyBadge');
+      try {
+        await navigator.clipboard.writeText(text);
+        badge.textContent = 'COPIADO!';
+        badge.style.background = 'var(--copy-success)';
+        setTimeout(() => {
+          badge.textContent = 'COPIAR';
+          badge.style.background = 'var(--logo-pink)';
+        }, 1500);
+      } catch (e) { alert('Erro ao copiar.'); }
+    }
+
+    function clearFormFull() {
+      clearAllSelections();
+      document.getElementById('idShared').value = '';
+      const stickyId = document.getElementById('stickyId');
+      if (stickyId) stickyId.value = '';
+      updateCmd();
+    }
+
+    document.getElementById('stickyId').addEventListener('input', function() {
+      document.getElementById('idShared').value = this.value;
+      updateCmd();
+    });
+
+  </script>
+
+  <div id="pop-termos" class="pop-overlay" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 9999; align-items: center; justify-content: center; backdrop-filter: blur(4px);">
+    <div style="background: var(--glass-bg); border: 1px solid var(--logo-pink); padding: 20px; border-radius: 15px; max-width: 400px; width: 90%; color: #eee; box-shadow: 0 0 20px rgba(208,0,95,0.3); text-align: center;">
+      <h4 style="color: var(--logo-orange); margin: 0 0 15px 0; font-size: 0.9rem; text-transform: uppercase;">Termos e Condições</h4>
+      <div style="font-size: 0.75rem; text-align: left; line-height: 1.5; max-height: 200px; overflow-y: auto; padding-right: 10px;">
+        <h1>Termos e Condições de Uso do Site</h1>
+        <h2>1. Aceitação e Elegibilidade</h2>
+        <p>• Ao acessar e utilizar este site, o usuário concorda integralmente com as normas aqui estabelecidas.</p>
+        <p>• O acesso é restrito a indivíduos autorizados pela administração, sendo vedado o uso por terceiros não autorizados.</p>
+        <p>• A utilização da plataforma implica na aceitação de que estes termos podem ser atualizados periodicamente sem aviso prévio.</p>
+        <h2>2. Responsabilidades do Usuário</h2>
+        <p>• O usuário é o único responsável pela veracidade e precisão de todos os dados inseridos no sistema.</p>
+        <p>• É terminantemente proibido o compartilhamento de credenciais e informações sob qualquer pretexto.</p>
+        <p>• Qualquer atividade suspeita ou tentativa de engenharia reversa resultará no bloqueio imediato e permanente do acesso.</p>
+        <p>• O usuário compromete-se a utilizar a plataforma estritamente para os fins a que ela se destina.</p>
+        <h2>3. Segurança e Monitoramento</h2>
+        <p>• Todas as operações realizadas dentro do ambiente logado podem ser rastreadas e armazenadas em logs de auditoria.</p>
+        <p>• O sistema utiliza protocolos de segurança rigorosos; qualquer tentativa de burlar estas camadas será reportada.</p>
+        <p>• É obrigação do usuário reportar imediatamente qualquer falha de segurança ou vulnerabilidade encontrada.</p>
+        <p>• O acesso através de redes públicas ou conexões não autorizadas pode levar à suspensão temporária para verificação.</p>
+        <h2>4. Propriedade e Confidencialidade</h2>
+        <p>• Todo o conteúdo, layout, algoritmos e funcionalidades são de propriedade exclusiva da organização FLUXO CUSTOMS.</p>
+        <p>• É proibida a reprodução, cópia ou extração de dados (data scraping) para uso externo ou comercial.</p>
+        <p>• As informações de valores exibidos são definidas de forma confidenciais e contém de sigilo profissional.</p>
+        <h2>5. Limitação de Responsabilidade</h2>
+        <p>• A administração não se responsabiliza por perdas decorrentes de erros operacionais cometidos pelo usuário.</p>
+        <p>• Valores e cálculos apresentados são referenciais e sujeitos à homologação da gerência superior.</p>
+        <p>• O descumprimento de qualquer item deste documento autoriza a administração a aplicar sanções imediatas.</p>
+        <p>• Em caso de desligamento ou suspensão, o acesso a relatórios e dados históricos será imediatamente revogado.</p>
+        <h2>6. Disposições Finais</h2>
+        <p>• Este termo é regido pelas leis vigentes, e qualquer disputa será resolvida no foro de eleição da administração.</p>
+        <p>• A continuidade do uso após alterações nos termos ratifica a concordância do usuário com as novas regras.</p>
+      </div>
+      <button onclick="fecharPop('pop-termos')" style="margin-top: 15px; background: var(--btn-gradient); border: none; color: #fff; padding: 6px 20px; border-radius: 50px; cursor: pointer; font-weight: bold; font-size: 0.7rem; text-transform: uppercase;">Fechar</button>
+    </div>
+  </div>
+
+  <div id="pop-cookies" class="pop-overlay" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 9999; align-items: center; justify-content: center; backdrop-filter: blur(4px);">
+    <div style="background: var(--glass-bg); border: 1px solid var(--logo-purple); padding: 20px; border-radius: 15px; max-width: 350px; width: 90%; color: #eee; box-shadow: 0 0 20px rgba(106,13,173,0.3); text-align: center;">
+      <h4 style="color: var(--logo-purple); margin: 0 0 10px 0; font-size: 0.9rem; text-transform: uppercase;">O que são cookies?</h4>
+      <p style="font-size: 0.75rem; line-height: 1.5;">Cookies são pequenos arquivos de texto enviados por um site e armazenados no seu navegador. Eles funcionam como uma etiqueta de identificação que permite ao site reconhecer o seu dispositivo para otimizar e melhorar o desempenho em visitas futuras.</p>
+      <button onclick="fecharPop('pop-cookies')" style="margin-top: 10px; background: #222; border: 1px solid var(--logo-purple); color: #fff; padding: 6px 20px; border-radius: 50px; cursor: pointer; font-weight: bold; font-size: 0.7rem; text-transform: uppercase;">Entendido</button>
+    </div>
+  </div>
+  <div class="sticky-checkout-bar" id="stickyBar">
+    <div class="sticky-total-wrap">
+      <span class="sticky-mini-label">Total</span>
+      <span class="sticky-total-val" id="stickyTotal">R$ 0</span>
+    </div>
+    <div class="sticky-actions">
+      <button class="sticky-btn-clear" onclick="clearAllSelections()">Limpar Seleção</button>
+      <button class="sticky-btn-clear" onclick="clearFormFull()">Limpar Tudo</button>
+    </div>
+  </div>
+
+</body>
+</html>
